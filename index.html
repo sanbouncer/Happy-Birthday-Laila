@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kado Ulang Tahun Spesial — Dibuat Khusus Untukmu</title>
+  <meta name="description" content="Sebuah kado ulang tahun digital interaktif berisi kenangan, kejutan manis, dan surat penuh rasa sayang." />
+
+  <!-- Editorial & Handwritten Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="experience-locked">
+  <!-- Kanvas Konfeti & Kembang Api -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Aura Kursor Lembut -->
+  <div id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Indikator Progres Scroll -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Navigasi Header (Muncul setelah kado dibuka) -->
+  <header id="main-header" class="site-header" aria-label="Navigasi utama">
+    <div class="header-inner">
+      <a href="#stage-celebration" class="brand-mark">
+        <span class="brand-dot"></span>
+        <span id="nav-recipient-label">Edisi Spesial</span>
+      </a>
+
+      <nav class="chapter-nav" id="chapter-nav">
+        <a href="#stage-celebration" class="nav-link active" data-stage="stage-celebration">01 Perayaan</a>
+        <a href="#stage-memories" class="nav-link" data-stage="stage-memories">02 Kenangan</a>
+        <a href="#stage-surprises" class="nav-link" data-stage="stage-surprises">03 Kejutan</a>
+        <a href="#stage-letter" class="nav-link" data-stage="stage-letter">04 Surat</a>
+        <a href="#stage-finale" class="nav-link" data-stage="stage-finale">05 Penutup</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="header-music-btn" class="icon-pill-btn" aria-label="Putar atau jeda musik">
+          <span class="eq-bars" id="header-eq-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="btn-label" id="header-music-label">Musik Mati</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       TAHAP 01 — PEMBUKAAN MISTERIUS
+       ======================================================================== -->
+  <section id="stage-opening" class="opening-overlay" aria-label="Pembukaan kado ulang tahun">
+    <div class="opening-ambient-particles" id="opening-particles" aria-hidden="true"></div>
+    <div class="opening-vignette" aria-hidden="true"></div>
+
+    <div class="opening-container">
+      <p class="eyebrow-tag" id="opening-eyebrow">SEBUAH KENANGAN KECIL UNTUKMU</p>
+
+      <h1 class="opening-title">
+        Untuk <span id="opening-recipient-name" class="accent-italic">Kamu</span>
+      </h1>
+      <p class="opening-headline" id="opening-headline">Ada Sesuatu yang Spesial Menunggumu</p>
+      <p class="opening-subtext" id="opening-subtext">
+        Dibungkus pelan-pelan dengan penuh rasa sayang, khusus dibuat untuk merayakan hari lahirmu.
+      </p>
+
+      <!-- Kotak Kado 3D Interaktif -->
+      <div class="gift-stage">
+        <button type="button" id="gift-box-trigger" class="gift-box-wrapper" aria-label="Buka kotak kado ulang tahunmu">
+          <div class="gift-shadow"></div>
+          <div class="gift-box" id="gift-box-3d">
+            <!-- Tutup Kotak -->
+            <div class="gift-lid">
+              <div class="ribbon-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-band"></div>
+            </div>
+            <!-- Badan Kotak -->
+            <div class="gift-base">
+              <div class="base-ribbon-v"></div>
+              <div class="base-ribbon-h"></div>
+              <div class="gift-tag">
+                <span class="tag-to">UNTUK:</span>
+                <span class="tag-name" id="gift-tag-name">KAMU</span>
+              </div>
+            </div>
+          </div>
+          <span class="gift-hover-hint">Klik kotak kado atau tombol di bawah</span>
+        </button>
+      </div>
+
+      <!-- Tombol Buka & Pilihan Musik -->
+      <div class="opening-controls">
+        <button type="button" id="open-gift-btn" class="btn-primary-luxury">
+          <span id="open-gift-btn-text">BUKA KADOMU</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <div class="opening-sound-row">
+          <label class="sound-toggle-pill" for="opening-sound-checkbox">
+            <input type="checkbox" id="opening-sound-checkbox" checked />
+            <span class="toggle-indicator"></span>
+            <span id="opening-sound-prompt">Putar alunan musik lembut biar makin terasa hangat</span>
+          </label>
+          <button type="button" id="continue-silent-btn" class="text-link-btn">
+            Lanjut tanpa musik
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       KONTEN UTAMA PENGALAMAN ULANG TAHUN
+       ======================================================================== -->
+  <main id="main-experience" class="main-experience" hidden>
+
+    <!-- ======================================================================
+         TAHAP 02 — PERAYAAN ULANG TAHUN
+         ====================================================================== -->
+    <section id="stage-celebration" class="section-stage hero-stage">
+      <div class="floating-balloons" id="floating-balloons" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-on-scroll">
+          <div class="editorial-meta-bar">
+            <span class="meta-pill" id="hero-edition-tag">EDISI SPESIAL • HARI BAHAGIAMU</span>
+            <span class="meta-date" id="hero-birthday-date">2 Desember 2026</span>
+          </div>
+
+          <h2 class="hero-display-title">
+            <span class="title-line" id="hero-greeting-prefix">Selamat Ulang Tahun,</span>
+            <span class="title-name" id="hero-recipient-name">Laila</span>
+          </h2>
+
+          <div class="hero-age-badge" id="hero-age-badge">
+            <span class="age-number" id="hero-age-number">23</span>
+            <span class="age-caption">Tahun Penuh Cerita</span>
+          </div>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Hari ini semesta ikut merayakan hangatnya senyummu, tulusnya hatimu, dan setiap kebahagiaan kecil yang selalu kamu bawa ke dalam hidupku.
+          </p>
+
+          <!-- Deretan Doa Baik -->
+          <div class="wishes-ticker" id="hero-wishes-list" aria-label="Doa dan harapan ulang tahun"></div>
+        </div>
+
+        <!-- Kartu Kue Ulang Tahun Interaktif -->
+        <div class="hero-cake-card reveal-on-scroll">
+          <div class="cake-card-header">
+            <span class="card-kicker">MOMEN HARAPAN</span>
+            <p class="cake-instruction" id="cake-instruction">
+              Pejamkan mata sebentar, buat harapan terbaikmu, lalu tiup lilinnya ya.
+            </p>
+          </div>
+
+          <div class="cake-illustration-stage" id="cake-stage">
+            <!-- Lilin Interaktif -->
+            <div class="candles-row" id="candles-row" role="group" aria-label="Lilin ulang tahun">
+              <button type="button" class="candle-unit lit" data-candle="0" aria-label="Lilin 1 - klik untuk meniup">
+                <span class="flame"><span class="flame-inner"></span></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="candle-body"></span>
+              </button>
+              <button type="button" class="candle-unit lit" data-candle="1" aria-label="Lilin 2 - klik untuk meniup">
+                <span class="flame"><span class="flame-inner"></span></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="candle-body"></span>
+              </button>
+              <button type="button" class="candle-unit lit" data-candle="2" aria-label="Lilin 3 - klik untuk meniup">
+                <span class="flame"><span class="flame-inner"></span></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="candle-body"></span>
+              </button>
+            </div>
+
+            <!-- Ilustrasi Kue -->
+            <div class="cake-body-art" aria-hidden="true">
+              <div class="cake-tier tier-top">
+                <div class="frosting-drip"></div>
+                <div class="cake-berries">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cake-tier tier-bottom">
+                <div class="frosting-drip"></div>
+                <div class="gold-leaf-accent"></div>
+              </div>
+              <div class="cake-stand">
+                <div class="stand-plate"></div>
+                <div class="stand-pedestal"></div>
+                <div class="stand-base"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cake-card-footer">
+            <button type="button" id="blow-candles-btn" class="btn-primary-luxury btn-full">
+              <span id="blow-candles-label">Tiup Lilinnya</span>
+            </button>
+            <p class="wish-status-note" id="wish-status-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAHAP 03 — ALBUM KENANGAN (SCRAPBOOK & LINIMASA)
+         ====================================================================== -->
+    <section id="stage-memories" class="section-stage memories-stage">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-index">BAGIAN II</span>
+          <h2 class="section-title">Jejak Kenangan Kita</h2>
+          <p class="section-lead">
+            Potongan cerita, catatan kecil di pinggir halaman, dan momen-momen yang selalu ingin aku simpan. Klik kartu mana saja untuk melihat lebih dekat.
+          </p>
+        </div>
+
+        <!-- Filter Linimasa Kenangan -->
+        <div class="timeline-bar reveal-on-scroll" role="tablist" aria-label="Filter linimasa kenangan">
+          <div class="timeline-track-line" aria-hidden="true"></div>
+          <div class="timeline-nodes" id="memory-timeline-nodes"></div>
+        </div>
+
+        <!-- Grid Polaroid Scrapbook -->
+        <div class="scrapbook-grid" id="scrapbook-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAHAP 04 — KOLEKSI KEJUTAN KECIL (8 MODUL INTERAKTIF)
+         ====================================================================== -->
+    <section id="stage-surprises" class="section-stage surprises-stage">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-index">BAGIAN III</span>
+          <h2 class="section-title">Kejutan-Kejutan Kecil Untukmu</h2>
+          <p class="section-lead">
+            Delapan hal manis yang aku selipkan di dalam kado ini. Coba klik, gosok, dan buka satu per satu ya.
+          </p>
+        </div>
+
+        <div class="surprises-bento-grid">
+          <!-- 1. Generator Pujian Tulus -->
+          <article class="surprise-card reveal-on-scroll" id="card-compliment">
+            <div class="surprise-card-top">
+              <span class="surprise-num">01</span>
+              <span class="surprise-tag">TENTANG KAMU</span>
+            </div>
+            <h3>Hal Manis yang Perlu Kamu Tahu</h3>
+            <div class="surprise-display-box" id="compliment-display">
+              <p class="quote-output" id="compliment-text">Tekan tombol di bawah untuk membaca alasan kenapa kamu begitu berarti.</p>
+            </div>
+            <button type="button" id="btn-new-compliment" class="btn-secondary-luxury">
+              Lihat Kalimat Lainnya
+            </button>
+          </article>
+
+          <!-- 2. Kotak Voucher Kado Misteri -->
+          <article class="surprise-card surprise-card-accent reveal-on-scroll" id="card-mystery-gift">
+            <div class="surprise-card-top">
+              <span class="surprise-num">02</span>
+              <span class="surprise-tag">BISA DIKLAIM</span>
+            </div>
+            <h3>Voucher Kado Misteri</h3>
+            <div class="mystery-vault-stage" id="mystery-gift-display">
+              <div class="vault-emblem" aria-hidden="true">✦</div>
+              <h4 id="mystery-gift-title">Ada Traktiran Spesial Menunggu</h4>
+              <p id="mystery-gift-desc">Buka voucher kejutan yang bisa kamu tukar kapan saja bareng aku.</p>
+              <span class="voucher-code" id="mystery-gift-code" hidden>VIP-2026</span>
+            </div>
+            <button type="button" id="btn-mystery-gift" class="btn-primary-luxury">
+              Buka Voucher Misteri
+            </button>
+          </article>
+
+          <!-- 3. Tiga Kartu Pesan Tersembunyi -->
+          <article class="surprise-card surprise-card-wide reveal-on-scroll" id="card-hidden-messages">
+            <div class="surprise-card-top">
+              <span class="surprise-num">03</span>
+              <span class="surprise-tag">BALIK KARTUNYA</span>
+            </div>
+            <h3>Tiga Catatan Rahasia</h3>
+            <p class="card-helper">Ketuk kartu mana saja untuk membaliknya dan baca pesan di baliknya.</p>
+            <div class="flip-cards-row" id="hidden-cards-container"></div>
+          </article>
+
+          <!-- 4. Kartu Gosok Emas -->
+          <article class="surprise-card reveal-on-scroll" id="card-scratch">
+            <div class="surprise-card-top">
+              <span class="surprise-num">04</span>
+              <span class="surprise-tag">KARTU EMAS</span>
+            </div>
+            <h3>Gosok & Lihat Hadiahnya</h3>
+            <p class="card-helper" id="scratch-prompt">Gosok lapisan emas di bawah ini pakai kursor atau jarimu ya</p>
+            <div class="scratch-pad-wrapper" id="scratch-wrapper">
+              <div class="scratch-underneath">
+                <span class="scratch-badge" id="scratch-badge">TIKET EMAS TERBUKA</span>
+                <h4 id="scratch-reveal-title">Satu Hari Penuh Tentang Kamu</h4>
+                <p id="scratch-reveal-detail">Berlaku kapan saja di tahun 2026.</p>
+              </div>
+              <canvas id="scratch-canvas" width="340" height="190" aria-label="Kartu gosok lapisan emas"></canvas>
+            </div>
+            <button type="button" id="btn-reset-scratch" class="text-link-btn small-reset">
+              Ulangi lapisan emas
+            </button>
+          </article>
+
+          <!-- 5. Kue Keberuntungan -->
+          <article class="surprise-card reveal-on-scroll" id="card-fortune">
+            <div class="surprise-card-top">
+              <span class="surprise-num">05</span>
+              <span class="surprise-tag">RAMALAN MANIS</span>
+            </div>
+            <h3>Kue Keberuntungan</h3>
+            <div class="fortune-stage" id="fortune-stage">
+              <div class="cookie-visual" id="cookie-visual" aria-hidden="true">
+                <span class="cookie-half left"></span>
+                <span class="cookie-half right"></span>
+              </div>
+              <div class="fortune-slip" id="fortune-slip">
+                <p id="fortune-text">Buka kuenya untuk membaca pesan manis untuk tahun barumu.</p>
+              </div>
+            </div>
+            <button type="button" id="btn-crack-fortune" class="btn-secondary-luxury">
+              Buka Kue Keberuntungan
+            </button>
+          </article>
+
+          <!-- 6. Amplop Rahasia Segel Lilin -->
+          <article class="surprise-card reveal-on-scroll" id="card-secret-envelope">
+            <div class="surprise-card-top">
+              <span class="surprise-num">06</span>
+              <span class="surprise-tag">RAHASIA KITA</span>
+            </div>
+            <h3 id="secret-env-heading">P.S. Hanya Antara Aku & Kamu</h3>
+            <div class="mini-envelope" id="mini-secret-envelope">
+              <div class="mini-envelope-flap"></div>
+              <button type="button" class="wax-seal-btn" id="btn-wax-seal" aria-expanded="false">
+                <span id="wax-seal-label">BUKA RAHASIA</span>
+              </button>
+              <div class="mini-envelope-paper" id="mini-envelope-paper">
+                <p id="secret-env-message"></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Kuis Mini Ulang Tahun -->
+          <article class="surprise-card surprise-card-wide reveal-on-scroll" id="card-quiz">
+            <div class="surprise-card-top">
+              <span class="surprise-num">07</span>
+              <span class="surprise-tag" id="quiz-progress-tag">PERTANYAAN 1 DARI 3</span>
+            </div>
+            <h3>Tebak-Tebakan Spesial Hari Ini</h3>
+            <div class="quiz-box" id="quiz-box">
+              <p class="quiz-question" id="quiz-question-text"></p>
+              <div class="quiz-options" id="quiz-options-list"></div>
+              <p class="quiz-feedback" id="quiz-feedback-text" aria-live="polite"></p>
+              <div class="quiz-controls">
+                <button type="button" id="btn-quiz-next" class="btn-secondary-luxury" hidden>
+                  Pertanyaan Berikutnya
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Toples Harapan Baik -->
+          <article class="surprise-card reveal-on-scroll" id="card-wishes">
+            <div class="surprise-card-top">
+              <span class="surprise-num">08</span>
+              <span class="surprise-tag">DOA BAIK</span>
+            </div>
+            <h3>Toples Harapan Baik</h3>
+            <div class="surprise-display-box wish-jar-box">
+              <p class="quote-output" id="good-wish-text">Ambil satu lipatan doa baik dari dalam toples untuk langkahmu tahun ini.</p>
+            </div>
+            <button type="button" id="btn-good-wish" class="btn-secondary-luxury">
+              Ambil Satu Harapan
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAHAP 05 — SURAT PRIBADI UNTUKMU
+         ====================================================================== -->
+    <section id="stage-letter" class="section-stage letter-stage">
+      <div class="container letter-container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-index">BAGIAN IV</span>
+          <h2 class="section-title">Ditulis Khusus Untukmu</h2>
+          <p class="section-lead">Buka amplopnya pelan-pelan ya, ada sedikit tulisan dari hatiku.</p>
+        </div>
+
+        <!-- Amplop Interaktif & Kertas Surat -->
+        <div class="letter-experience-wrapper reveal-on-scroll" id="letter-wrapper">
+          <div class="luxury-envelope" id="luxury-envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-top-flap"></div>
+            <div class="envelope-front-label">
+              <span class="env-tag" id="letter-env-tag">KHUSUS UNTUK DIBACA HATIMU</span>
+              <h3 id="letter-env-title">Sepucuk Surat Kecil Untukmu</h3>
+              <button type="button" id="btn-open-letter" class="btn-primary-luxury">
+                Buka Amplop
+              </button>
+            </div>
+          </div>
+
+          <article class="letter-parchment" id="letter-parchment" hidden>
+            <div class="parchment-header">
+              <span class="parchment-date" id="letter-date-display">2 Desember 2026</span>
+              <span class="parchment-ornament">❦</span>
+            </div>
+
+            <p class="letter-salutation" id="letter-salutation">Untuk kamu yang paling aku kagumi,</p>
+
+            <div class="letter-body" id="letter-body-content"></div>
+
+            <div class="letter-signature-block" id="letter-signature-block" hidden>
+              <p class="letter-signoff" id="letter-signoff">Dengan penuh rasa sayang,</p>
+              <p class="letter-signature" id="letter-signature">Aku</p>
+            </div>
+
+            <div class="letter-actions">
+              <button type="button" id="btn-continue-letter" class="btn-secondary-luxury">
+                Lanjut Baca
+              </button>
+              <button type="button" id="btn-reveal-all-letter" class="text-link-btn">
+                Tampilkan Semua Paragraf
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAHAP 06 — PERAYAAN PENUTUP
+         ====================================================================== -->
+    <section id="stage-finale" class="section-stage finale-stage">
+      <div class="container finale-inner reveal-on-scroll">
+        <span class="eyebrow-tag light" id="finale-eyebrow">PENUTUP YANG HANGAT</span>
+        <h2 class="finale-headline" id="finale-headline">Untuk Tahun Terbaikmu yang Baru Dimulai</h2>
+        <p class="finale-message" id="finale-message">
+          Simpan halaman kecil ini ya. Kapan pun kamu butuh pengingat betapa berharganya dirimu dan betapa besar rasa sayangku padamu, buka lagi kenangan ini.
+        </p>
+
+        <!-- Tiket Kenangan Spesial -->
+        <div class="keepsake-ticket">
+          <div class="ticket-left">
+            <span class="ticket-kicker" id="finale-stamp">EDISI KENANGAN ULANG TAHUN • 2026</span>
+            <h3 id="finale-recipient-display">Laila</h3>
+            <p id="finale-date-display">2 Desember 2026</p>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-right">
+            <span class="ticket-cake-icon" aria-hidden="true">🎂</span>
+            <span class="ticket-sender">Dibuat oleh <strong id="finale-sender-display">Aku</strong></span>
+          </div>
+        </div>
+
+        <div class="finale-actions">
+          <button type="button" id="btn-launch-fireworks" class="btn-primary-luxury">
+            Nyalakan Kembang Api
+          </button>
+          <button type="button" id="btn-replay-journey" class="btn-outline-light">
+            Ulangi dari Atas
+          </button>
+          <button type="button" id="btn-back-to-start" class="text-link-btn light">
+            Bungkus Lagi & Kembali ke Kotak Kado
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PEMUTAR MUSIK MENGAMBANG
+       ======================================================================== -->
+  <aside id="music-player-dock" class="music-dock" aria-label="Pemutar musik" hidden>
+    <button type="button" id="player-play-btn" class="player-circle-btn" aria-label="Putar atau jeda musik">
+      <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+      <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16"></rect>
+        <rect x="14" y="4" width="4" height="16"></rect>
+      </svg>
+    </button>
+
+    <div class="player-meta">
+      <div class="player-title-row">
+        <span class="visualizer-dots" id="player-visualizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="player-track-title" id="player-track-title">Melodi Kotak Musik</span>
+      </div>
+      <span class="player-track-artist" id="player-track-artist">Edisi Kado Ulang Tahun</span>
+    </div>
+
+    <div class="player-volume-group">
+      <button type="button" id="player-mute-btn" class="player-icon-btn" aria-label="Bisukan atau bunyikan audio">
+        <svg id="icon-vol-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="icon-vol-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden>
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <input type="range" id="player-volume-slider" min="0" max="1" step="0.05" value="0.45" aria-label="Tingkat volume" />
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MODAL LIGHTBOX FOTO KENANGAN
+       ======================================================================== -->
+  <div id="memory-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close" class="lightbox-close-btn" aria-label="Tutup tampilan kenangan">✕</button>
+
+      <div class="lightbox-media-pane" id="lightbox-media-pane"></div>
+
+      <div class="lightbox-details-pane">
+        <div class="lightbox-meta">
+          <span id="lightbox-date">Awal Cerita</span>
+          <span>•</span>
+          <span id="lightbox-location">Kopi Sore Itu</span>
+        </div>
+        <h3 id="lightbox-title">Judul Kenangan</h3>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <p id="lightbox-note" class="lightbox-handwritten"></p>
+
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" class="btn-secondary-luxury">← Sebelumnya</button>
+          <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+          <button type="button" id="lightbox-next" class="btn-secondary-luxury">Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/surprises.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
