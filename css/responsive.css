@@ -1,0 +1,155 @@
+/* ============================================================================
+   THE ULTIMATE BIRTHDAY EXPERIENCE — TABLET & MOBILE ADAPTATION
+   ============================================================================ */
+
+/* Tablet Breakpoint (<= 980px) */
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-cake-card {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .surprises-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .surprise-card-wide {
+    grid-column: span 2;
+  }
+
+  .lightbox-dialog {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .lightbox-media-pane {
+    min-height: 240px;
+    max-height: 320px;
+  }
+}
+
+/* Mobile Breakpoint (<= 680px) */
+@media (max-width: 680px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .section-stage {
+    padding: 76px 0;
+  }
+
+  .header-inner {
+    padding: 12px 18px;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .chapter-nav {
+    position: fixed;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background: rgba(250, 246, 240, 0.98);
+    border-bottom: 1px solid rgba(35, 27, 30, 0.12);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 24px;
+    gap: 14px;
+    display: none;
+  }
+
+  .chapter-nav.open {
+    display: flex;
+  }
+
+  .hero-stage {
+    padding-top: 104px;
+    padding-bottom: 72px;
+  }
+
+  .scrapbook-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .polaroid-card:nth-child(odd),
+  .polaroid-card:nth-child(even) {
+    transform: none;
+    margin-top: 0;
+  }
+
+  .surprises-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .surprise-card-wide {
+    grid-column: span 1;
+  }
+
+  .flip-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .flip-card {
+    height: 155px;
+  }
+
+  .letter-parchment {
+    padding: 32px 22px;
+  }
+
+  .letter-body p {
+    font-size: 1.12rem;
+  }
+
+  .keepsake-ticket {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ticket-divider {
+    width: 100%;
+    height: 1px;
+    border-left: none;
+    border-top: 2px dashed rgba(35, 27, 30, 0.2);
+    margin: 4px 0;
+  }
+
+  .ticket-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .music-dock {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: space-between;
+    padding: 8px 14px;
+  }
+
+  #player-volume-slider {
+    width: 52px;
+  }
+
+  #toast-container {
+    right: 14px;
+    left: 14px;
+    bottom: 82px;
+  }
+}
